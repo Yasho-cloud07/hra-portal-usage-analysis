@@ -1,7 +1,7 @@
 # HRA Portal Usage Analysis
 ### Analyzing & Visualizing Usage for Human Reference Atlas User Interfaces Using Amazon CloudFront Logs
 
-**Yashoneel Bingley, Team Lead** (team client project, credits below)
+**Yashoneel Bingley** · Team project
 
 **Project type:** Client project, Indiana University Bloomington, Spring 2026  
 **Client:** Rishi Mulkutkar · HRA UI Dev Team / CNS Center, Indiana University  
@@ -28,7 +28,7 @@ This project delivers the **first structured behavioral analytics study** of the
 | Raw CloudFront records | 12.7 million |
 | Interaction events analyzed | 6,870,577 |
 | Coverage window | Oct 2023 – Jan 2026 (28 months) |
-| Countries reached | 209 |
+| Countries reached | 186 |
 | Bot / AI traffic filtered | 37.3% |
 | Genuine human events | 4.31M (62.7%) |
 
@@ -36,40 +36,23 @@ This project delivers the **first structured behavioral analytics study** of the
 
 ## Repository Structure
 
+The project files are inside `hra-portal-usage-analysis-main/hra-portal-usage-analysis-main/`.
+
 ```
-hra-portal-usage-analysis/
-│
-├── README.md                        ← You are here
-├── HOW_TO.md                        ← Full setup and usage guide
-│
-├── data/                            ← Cleaned CSV datasets (4 files)
-│   ├── monthly_usage.csv            ← 106 rows: events + unique users per month per interface
-│   ├── feature_frequency.csv        ← 81,138 rows: per-endpoint event counts
-│   ├── traffic_summary.csv          ← 3 rows: human / bot / AI crawler totals
-│   └── geography_summary.csv        ← 209 rows: per-country event + user counts
-│
-├── notebooks/                       ← Jupyter analysis notebooks
-│   ├── HRA_RUI_EUI_Analysis.ipynb   ← RUI & EUI usage trends
-│   ├── HRA_Visualization.ipynb      ← All 7 publication-quality figures
-│   ├── HRA_Info_Vis.ipynb           ← Full information visualization pipeline
-│   └── HRA_insights_Analysis.ipynb  ← CDE deep dive + intelligence dashboard
-│
-├── report/                          ← Final deliverables (open in browser)
-│   ├── HRA_Analysis_Report.html     ← Main interactive report
-│   └── HRA_insights_Report.html     ← CDE & intelligence dashboard report
-│
-├── outputs/                         ← All generated figures (PNG)
-│   ├── fig2_usage_trends.png
-│   ├── fig3_feature_distribution.png
-│   ├── fig4_bot_traffic.png
-│   ├── fig5_global_reach.png
-│   ├── fig6_cde_analysis.png
-│   └── fig7_intelligence_dashboard.png
-│
-└── scripts/                         ← Standalone Python scripts
-    ├── pipeline.py                  ← DuckDB-on-Parquet data pipeline
-    ├── bot_classification.py        ← User-Agent string classifier
-    └── visualizations.py            ← Figure generation scripts
+├── README.md                          ← You are here
+├── DATA/                              ← Summary CSV files
+│   ├── monthly_usage.csv              ← Events and unique users per month per interface
+│   ├── traffic_summary.csv            ← Human / bot / AI totals
+│   ├── geography_summary.csv          ← Events and users per country code
+│   └── feature_frequency.csv          ← Per-endpoint counts (column headers only in this repo)
+├── NOTEBOOK/                          ← Python scripts exported from Colab notebooks
+│   ├── hra_info_vis_(1).py            ← DuckDB-on-Parquet data pipeline
+│   ├── hra_rui_eui_analysis_(1).py    ← RUI and EUI usage analysis
+│   ├── hra_insights_analysis.py       ← CDE, bot traffic and geography analysis
+│   └── hra_visualization.py           ← Summary figures
+└── REPORT/                            ← Final reports (open in a browser)
+    ├── HRA_Analysis_Report.html       ← RUI and EUI report
+    └── HRA_insights_Report.html       ← CDE, bot traffic and geography report
 ```
 
 ---
@@ -80,8 +63,8 @@ The fastest way to explore the project is to open the pre-built HTML reports dir
 
 ```
 1. Download or clone this repository
-2. Open  report/HRA_Analysis_Report.html  in any browser
-3. Open  report/HRA_insights_Report.html  for CDE and dashboard analysis
+2. Open  REPORT/HRA_Analysis_Report.html  in any browser
+3. Open  REPORT/HRA_insights_Report.html  for CDE and dashboard analysis
 ```
 
 Everything is self-contained in the HTML files.
@@ -108,7 +91,7 @@ Everything is self-contained in the HTML files.
 
 ### Traffic & Geography
 - **37.3% non-human traffic**: 32.5% traditional bots + 4.8% AI crawlers (GPTBot, ClaudeBot, CCBot)
-- Platform reaches **209 countries**; US contributes 74.7% of events
+- Platform reaches **186 countries**; US contributes 74.7% of events
 - Singapore (9.9× events/user ratio): strongest legitimate international research hub
 
 ---
@@ -118,18 +101,12 @@ Everything is self-contained in the HTML files.
 | Tool | Purpose |
 |---|---|
 | Python 3.x | Core analysis language |
-| **DuckDB** | High-performance SQL queries on Parquet files (replaced pandas — see HOW_TO.md) |
+| **DuckDB** | High-performance SQL queries on Parquet files (replaced pandas for large queries) |
 | Pandas | Data manipulation post-query |
 | Matplotlib + Seaborn | Static visualization (Figs 2–7) |
 | Plotly | Interactive dashboard elements |
 | Jupyter Notebooks | Analysis and exploration environment |
 | Amazon CloudFront | Source of raw server-side log data |
-
----
-
-## Team
-
-Completed by a team of five. **Yashoneel Bingley**, Team Lead.
 
 ---
 
