@@ -1,23 +1,13 @@
 # HRA Portal Usage Analysis
 ### Analyzing & Visualizing Usage for Human Reference Atlas User Interfaces Using Amazon CloudFront Logs
 
-**Course:** E538/E438 — Information Visualization | Indiana University Bloomington | Spring 2026  
+**Yashoneel Bingley, Team Lead** (team client project, credits below)
+
+**Project type:** Client project, Indiana University Bloomington, Spring 2026  
 **Client:** Rishi Mulkutkar · HRA UI Dev Team / CNS Center, Indiana University  
 **GitHub:** https://github.com/Yasho-cloud07/hra-portal-usage-analysis  
 **Data (Google Drive):** https://drive.google.com/drive/folders/14KixFe93ZxHf0ps8mBA-hKYqCJHoiRvG  
 **Code & Notebooks (Google Drive):** https://drive.google.com/drive/u/1/folders/12W2j2jBTXdcyVI4CiuY4FO9p3f6Rnmd0
-
----
-
-## Team
-
-| Name | Role |
-|---|---|
-| Yashoneel Bingley | Team Lead |
-| Sahej Vasandi | Trends & Time-Series Analysis |
-| Pratham Mody | Geography & CDE Analysis |
-| Nachiket Kulkarni | Data Pipeline (DuckDB) |
-| Shreyash Nadgouda | RUI & EUI Product Analysis |
 
 ---
 
@@ -137,8 +127,14 @@ Everything is self-contained in the HTML files.
 
 ---
 
+## Team
+
+Completed by a team of five. **Yashoneel Bingley**, Team Lead.
+
+---
+
 ## License & Citation
 
-This project was completed as part of the E538/E438 Information Visualization course at Indiana University Bloomington, Spring 2026. All data belongs to the HRA UI Dev Team and CNS Center, Indiana University. Code is available for academic and research reference.
+This was a client project for the HRA UI Dev Team, completed at Indiana University Bloomington, Spring 2026. All data belongs to the HRA UI Dev Team and CNS Center, Indiana University. Code is available for academic and research reference.
 
-For questions, contact the team via the GitHub repository.
+For questions, contact Yashoneel Bingley through the GitHub repository.
